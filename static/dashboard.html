@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8f5">
+    <link rel="stylesheet" href="./styles/landing-style.css">
+    <title>Your files — Cloudly</title>
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <a class="brand" href="./landingPage.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.7 11 3.5 3.5 0 0 1 18 18z"/><path d="m9 13 3-3 3 3m-3-3v7"/></svg></span>cloudly</a>
+            <p class="workspace-label">Workspace</p>
+            <nav class="side-nav" aria-label="Workspace navigation">
+                <a class="side-link active" href="./dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>All files</a>
+                <a class="side-link" href="#" data-notice="Favorites will be available when your workspace is connected."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>Favorites</a>
+                <a class="side-link" href="#" data-notice="Shared files will be available when your workspace is connected."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2m16 0v-2a4 4 0 0 0-3-3.9M14 3.1a4 4 0 0 1 0 7.8M10 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/></svg>Shared with me</a>
+                <a class="side-link" href="#" data-notice="Your trash is empty."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18m-2 0-.9 14H5.9L5 6m4 0V4h6v2m-5 4v6m4-6v6"/></svg>Trash</a>
+            </nav>
+            <div class="storage-card">
+                <div class="storage-head"><span>Your storage</span><span>3.8 / 10 GB</span></div>
+                <div class="storage-bar"><span></span></div>
+                <small>A little room for what's next.</small>
+            </div>
+            <div class="profile-row"><span class="profile-avatar" data-user-initials>JD</span><span class="profile-info"><strong data-user-name>Jamie Davis</strong><small>Personal workspace</small></span><button class="profile-menu" type="button" aria-label="Account options" data-notice="Account settings will be available when authentication is connected.">···</button></div>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dash-topbar">
+                <div class="breadcrumb">Workspace <span aria-hidden="true">/</span> <strong>All files</strong></div>
+                <div class="topbar-actions"><button class="icon-button" type="button" aria-label="Notifications" data-notice="You're all caught up."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 13h4"/></svg></button></div>
+            </header>
+            <section class="dash-title-row">
+                <div><h1>Your files</h1><p>A little space for everything you want to keep.</p></div>
+                <button class="button button-dark" type="button" data-trigger-upload><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></svg> Upload files</button>
+            </section>
+            <label class="upload-drop" data-dropzone for="file-picker">
+                <span class="upload-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 20h16"/></svg></span>
+                <span class="upload-copy"><strong>Drop your files here, or <em>browse</em></strong><span>Choose files from your device · Any file type</span></span>
+            </label>
+            <input id="file-picker" class="upload-input" type="file" multiple data-file-picker>
+            <section class="stat-grid" aria-label="File summary">
+                <article class="stat-card"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span class="stat-copy"><span>Total files</span><strong data-total-files>128</strong></span></article>
+                <article class="stat-card"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></span><span class="stat-copy"><span>Added this month</span><strong>24</strong></span></article>
+                <article class="stat-card"><span class="stat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></svg></span><span class="stat-copy"><span>Recently updated</span><strong>8</strong></span></article>
+            </section>
+            <section class="files-section" aria-label="Files">
+                <div class="files-head">
+                    <h2>Recent files</h2>
+                    <div class="file-controls">
+                        <label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input type="search" placeholder="Search files..." aria-label="Search files" data-file-search></label>
+                        <select class="select-control" aria-label="Sort files" data-file-sort><option value="recent">Recent</option><option value="name">Name</option><option value="size">Size</option></select>
+                    </div>
+                </div>
+                <div class="file-table" data-file-list>
+                    <div class="file-row table-label" aria-hidden="true"><span>Name</span><span>Size</span><span>Last modified</span><span></span></div>
+                    <div class="file-row" data-file-entry data-name="Weekend in the mountains.zip" data-size="2.4 MB">
+                        <span class="file-name"><span class="file-type">ZIP</span><span><strong>Weekend in the mountains.zip</strong><small>Archive</small></span></span><span class="file-meta">2.4 MB</span><span class="file-meta">Just now</span><button class="file-more" aria-label="More options for Weekend in the mountains.zip" data-notice="File actions will be available when storage is connected.">···</button>
+                    </div>
+                    <div class="file-row" data-file-entry data-name="Project notes.docx" data-size="842 KB">
+                        <span class="file-name"><span class="file-type">DOC</span><span><strong>Project notes.docx</strong><small>Document</small></span></span><span class="file-meta">842 KB</span><span class="file-meta">Yesterday</span><button class="file-more" aria-label="More options for Project notes.docx" data-notice="File actions will be available when storage is connected.">···</button>
+                    </div>
+                    <div class="file-row" data-file-entry data-name="Moodboard final.png" data-size="5.1 MB">
+                        <span class="file-name"><span class="file-type image">PNG</span><span><strong>Moodboard final.png</strong><small>Image</small></span></span><span class="file-meta">5.1 MB</span><span class="file-meta">Oct 21, 2025</span><button class="file-more" aria-label="More options for Moodboard final.png" data-notice="File actions will be available when storage is connected.">···</button>
+                    </div>
+                    <div class="file-row" data-file-entry data-name="Brand assets" data-size="1.8 GB">
+                        <span class="file-name"><span class="file-type folder">DIR</span><span><strong>Brand assets</strong><small>Folder · 18 items</small></span></span><span class="file-meta">1.8 GB</span><span class="file-meta">Oct 18, 2025</span><button class="file-more" aria-label="More options for Brand assets" data-notice="File actions will be available when storage is connected.">···</button>
+                    </div>
+                    <div class="file-row" data-file-entry data-name="Launch film.mp4" data-size="128 MB">
+                        <span class="file-name"><span class="file-type video">MP4</span><span><strong>Launch film.mp4</strong><small>Video</small></span></span><span class="file-meta">128 MB</span><span class="file-meta">Oct 14, 2025</span><button class="file-more" aria-label="More options for Launch film.mp4" data-notice="File actions will be available when storage is connected.">···</button>
+                    </div>
+                    <div class="empty-state" data-empty-files hidden>No files match your search.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="./scripts/app.js" defer></script>
+</body>
+</html>

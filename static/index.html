@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Upload App</title>
+</head>
+<body>
+    <h1>Welcome to My Upload App</h1>
+    <form id="form">
+        <label for="file">Enter User Name:</label>
+        <input type="text" id="userName" name="userName" required> <br>
+        <label for="file">Choose a Video to upload:</label>
+        <input type="file" id="file" name="file" required><br>
+        <button type="submit">Upload</button>
+    </form>
+    
+</body>
+<script>
+    let file = document.getElementById('file');
+    let form = document.getElementById('form');
+    form.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        let formData = new FormData(form);
+        let videoFile = formData.get('file')
+        console.log(videoFile)
+        // We don't set header: Content-Type manually when passing form data
+        try {
+            let status = await fetch('http://localhost:3000/upload',{
+            method: 'POST',
+            body: formData
+        });
+        
+        console.log(status.text())
+        } catch (error) {
+            console.error(error.message)
+        }
+    })
+</script>
+</html>

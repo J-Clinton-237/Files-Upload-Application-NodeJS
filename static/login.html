@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f7f8f2">
+    <link rel="stylesheet" href="./styles/landing-style.css">
+    <title>Log in — Cloudly</title>
+</head>
+<body>
+    <main class="auth-page">
+        <section class="auth-panel">
+            <a class="brand" href="./landingPage.html"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.7 11 3.5 3.5 0 0 1 18 18z"/><path d="m9 13 3-3 3 3m-3-3v7"/></svg></span>cloudly</a>
+            <div class="auth-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> Good to have you back</p>
+                <h1>Your space<br>is right <span>here.</span></h1>
+                <p>Pick up where you left off. Everything you need is just where you put it.</p>
+            </div>
+            <p>© 2025 Cloudly · A calmer place for your files</p>
+        </section>
+        <section class="auth-form-wrap" aria-label="Log in">
+            <form class="auth-form" data-demo-auth>
+                <h2>Welcome back</h2>
+                <p class="form-intro">Log in to your Cloudly workspace.</p>
+                <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+                <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+                <div class="form-row"><label class="check-label"><input type="checkbox" name="remember"> Remember me</label><a class="text-link" href="#" data-notice="Password reset will be available when authentication is connected.">Forgot password?</a></div>
+                <button class="button button-dark auth-submit" type="submit">Log in to Cloudly <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
+                <p class="auth-message" aria-live="polite"></p>
+                <div class="auth-divider">OR CONTINUE WITH</div>
+                <button class="social-button" type="button" data-notice="Social sign-in will be available when authentication is connected."><b aria-hidden="true">G</b> Continue with Google</button>
+                <p class="form-switch">New to Cloudly? <a class="text-link" href="./signup.html">Create an account</a></p>
+            </form>
+        </section>
+    </main>
+    <script src="./scripts/app.js" defer></script>
+</body>
+</html>

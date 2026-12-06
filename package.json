@@ -1,0 +1,16 @@
+{
+  "name": "files-upload-app",
+  "version": "1.0.0",
+  "description": "The main purpose of this software is to allow users upload data and can retreive it at any time; this will be used to learn and practice certain design paterns",
+  "license": "ISC",
+  "author": "Jeff Clinton TC",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "busboy": "^1.6.0",
+    "mime": "^4.1.2"
+  }
+}
