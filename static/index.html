@@ -26,7 +26,7 @@
         console.log(videoFile)
         // We don't set header: Content-Type manually when passing form data
         try {
-            let status = await fetch('http://localhost:3000/upload',{
+            let status = await fetch(`http://${window.location.hostname}:3000/upload`,{
             method: 'POST',
             body: formData
         });
