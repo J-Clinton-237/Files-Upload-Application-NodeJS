@@ -1,5 +1,6 @@
 import busboy from 'busboy';
 import { join } from 'node:path';
+import fs from 'node:fs';
 import { fileURLToPath } from 'node:url'
 import { writeLog } from '../utils/utils.js';
 import { dirname } from 'node:path';
@@ -33,9 +34,9 @@ export default async function uploadFile(req, res) {
             res.end('Successful Upload');
             writeLog('File uploaded successfully');
         })
-        deliverLandingPage.on('error',(err)=>{
+        destinationFolder.on('error',(err)=>{
             writeLog(`An error occured ${err.message}`)
-            fs.unlink(deliverLandingPage)// Clean up incomplete upload
+            fs.unlink(destinationFolder)// Clean up incomplete upload
         })
     })
     bb.on('close', () => {

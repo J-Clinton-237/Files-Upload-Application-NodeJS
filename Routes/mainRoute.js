@@ -2,8 +2,10 @@ import fs from 'node:fs';
 import { join, extname } from 'node:path';
 import { defaultPage } from '../Controllers/index.js';
 import { upload } from '../Controllers/upload.js';
+import { writeLog } from '../utils/utils.js';
+import { Mime } from 'mime';
 
-
+let mime = new Mime;
 let MIMES = {
     'audio/mpeg': '.mp3',
     'video/mp4': '.mp4'
@@ -31,7 +33,17 @@ export async function routeRequest(req, res) {
                 res.end('Unsuccessful');
             }
         } else {
-            res.writeHead(404).end('PAGE NOT FOUND');
+            fs.readFile('./static/404.html', 'utf-8', (err, data) => {
+                    if (err) {
+                        res.writeHead(400, 'Couldn\'t load page correctly.').end('Couldn\'t load');
+                        writeLog(`There was an error serving 404 page to the user: ${err.message}`)
+                        console.log(err);
+                    } else {
+                        // Send html contents to font end.
+                        res.writeHead(200, { 'Content-Type': mime.getExtension('./static/index.html') }).end(data)
+                        writeLog(`${req.headers['user-agent']} got a 404 page, due to a ${req.url}request.`)
+                    }
+                })
         }
     } else {
         // What happens if extension has a value (Requesting for a file)

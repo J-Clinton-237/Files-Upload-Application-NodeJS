@@ -18,7 +18,40 @@ document.querySelectorAll('[data-notice]').forEach((element) => {
     });
 });
 
-document.querySelectorAll('[data-demo-auth]').forEach((form) => {
+function loginAuth() {
+    let loginForm = document.getElementById('login');
+    loginForm.addEventListener('submit',async (e) => {
+        e.preventDefault();
+        let formData = new FormData(loginForm);
+        window.location.href = `http://${window.location.hostname}:3000/login`;
+       /* try {
+            let status = await fetch(`http://${window.location.hostname}:3000/login`,{
+            method: 'POST',
+            body: formData
+        }); 
+        } catch (error) {
+            console.error(error.message)
+        }*/
+        
+
+    })
+}
+
+function validForm(form) {
+    var formData = new FormData(form);
+    const email = formData.get('email');
+    const pwd = formData.get('password');
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;// Basic email format validation
+    const pwdRegex = /^[A-Za-z\d@$!%*?&]{8,}$/; // Minimum 
+    console.log(email, pwd);
+
+    if(emailRegex.test(email) && pwdRegex.test(pwd)){
+        return true;
+    } else if(emailRegex.test(email) == false){
+        return 'Invalid Email, check format'
+    }
+}
+/*document.querySelectorAll('[data-demo-auth]').forEach((form) => {
     form.addEventListener('submit', (event) => {
         event.preventDefault();
         if (!form.reportValidity()) return;
@@ -29,7 +62,7 @@ document.querySelectorAll('[data-demo-auth]').forEach((form) => {
         }
         window.location.href = './dashboard.html';
     });
-});
+});*/
 
 const dashboard = document.querySelector('.dashboard');
 
@@ -129,3 +162,4 @@ function formatFileSize(bytes) {
     }
     return `${size.toFixed(size < 10 ? 1 : 0)} ${units[unit]}`;
 }
+loginAuth();
