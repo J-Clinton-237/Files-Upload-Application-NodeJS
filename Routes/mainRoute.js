@@ -2,8 +2,10 @@ import fs from 'node:fs';
 import { join, extname } from 'node:path';
 import { defaultPage } from '../Controllers/index.js';
 import { upload } from '../Controllers/upload.js';
+import { files } from '../Controllers/fileEndpoints.js';
 import { writeLog } from '../utils/utils.js';
 import { Mime } from 'mime';
+import { login } from '../Controllers/authController.js';
 
 let mime = new Mime;
 let MIMES = {
@@ -17,22 +19,21 @@ export async function routeRequest(req, res) {
     if (!extension) {
          // What happens if extension is undefined (Requesting For A Service)
 
-        if (req.url === '/' && req.method === 'GET') {  // Landing Page Route
+        if (req.url === '/' && req.method === 'GET') {  
+            // Landing Page Route
             defaultPage(req, res);
-        } else if (req.url === '/upload' && req.method === 'POST') {  //Upload Route
+        } else if (req.url === '/upload' && req.method === 'POST') {  
+            //Upload Route ('Still workin on it ...')
             try {
                 upload(req, res);
             } catch (error) {
-                
                 console.error(error);
-                fs.unlink(join(folder, 'FirstTry.mp4'), (err) => {
-                    if (err) {
-                        console.log('error amidst cleaning:', err)
-                    }
-                })
-                res.end('Unsuccessful');
             }
-        } else {
+        }else if(req.url=='/login' && req.method=='POST'){
+            login(req, res);
+        }
+         else { // Undefined Requests
+            console.log(req.url);
             fs.readFile('./static/404.html', 'utf-8', (err, data) => {
                     if (err) {
                         res.writeHead(400, 'Couldn\'t load page correctly.').end('Couldn\'t load');
@@ -40,14 +41,14 @@ export async function routeRequest(req, res) {
                         console.log(err);
                     } else {
                         // Send html contents to font end.
-                        res.writeHead(200, { 'Content-Type': mime.getExtension('./static/index.html') }).end(data)
+                        res.writeHead(200, { 'Content-Type': mime.getExtension('./static/404.html') }).end(data)
                         writeLog(`${req.headers['user-agent']} got a 404 page, due to a ${req.url}request.`)
                     }
                 })
         }
     } else {
-        // What happens if extension has a value (Requesting for a file)
-
+        // What happens if extension has a value (Requesting for a file
+        files(req, res);
     }
 
 }

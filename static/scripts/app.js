@@ -1,6 +1,6 @@
 
 
-const showNotice = (message) => {
+function showNotice (message) {
     const existing = document.querySelector('.toast');
     if (existing) existing.remove();
     const toast = document.createElement('div');
@@ -23,17 +23,20 @@ function loginAuth() {
     loginForm.addEventListener('submit',async (e) => {
         e.preventDefault();
         let formData = new FormData(loginForm);
-        window.location.href = `http://${window.location.hostname}:3000/login`;
-       /* try {
+        console.log();
+        //window.location.href = `/login`;
+       try {
             let status = await fetch(`http://${window.location.hostname}:3000/login`,{
+            headers: {'Content-Type':'application/json'},
             method: 'POST',
-            body: formData
+            body: JSON.stringify({email:formData.get('email'),pwd:formData.get('password')})
         }); 
+        console.log(status.statusText);
+        showNotice(status.statusText);
         } catch (error) {
             console.error(error.message)
-        }*/
+        }
         
-
     })
 }
 

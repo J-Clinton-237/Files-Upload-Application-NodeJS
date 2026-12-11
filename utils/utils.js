@@ -7,7 +7,7 @@ const __dirName = dirname(__fileName);
 const logDestination = join(__dirName,'..','Logs.log');
 // Need to keep directory anchored to this location using __dirName so logDestination path always works
 
-
+// Responsible for writing logs
 export function writeLog(message){
     const timeStamp = new Date().toISOString();// Generate time of calling in ISO format
     appendFile(logDestination,`${timeStamp}:${message}\n`,(err)=>{

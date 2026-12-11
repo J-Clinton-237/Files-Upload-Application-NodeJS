@@ -28,21 +28,25 @@ export default async function uploadFile(req, res) {
     bb.on('file', (Name, FileStream, Info) => {
         const destinationFolder = fs.createWriteStream(join(folder, Info.filename));// Writable stream
         FileStream.pipe(destinationFolder);
+
         // This listener detects when all parts of the current stream arrived succesfully 
         destinationFolder.on('close', () => {
             res.writeHead(200, { 'Content-Type': 'text/plain' });
             res.end('Successful Upload');
             writeLog('File uploaded successfully');
         })
+
         destinationFolder.on('error',(err)=>{
             writeLog(`An error occured ${err.message}`)
             fs.unlink(destinationFolder)// Clean up incomplete upload
+            res.end('Failed to upload.');
+            writeLog('Failed upload');
         })
     })
     bb.on('close', () => {
-        writeLog('Busboy finnished parsing the request')
+        writeLog('Busboy finished parsing the request');
     })
 
-    req.pipe(bb)
+    req.pipe(bb);
     // Trying to pipeline the req body directly to a writable stream
 }
