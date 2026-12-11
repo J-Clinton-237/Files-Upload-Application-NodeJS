@@ -9,7 +9,7 @@ const __fileName = fileURLToPath(import.meta.url);
 const __dirName = dirname(__fileName);
 let fieldData = {};
 // Sample login Info for test
-let validUser = { email: 'jeffclin@gmail.com', password: 'qwertyuiop' }
+let validUser = { email: 'jeffclin@gmail.com', pwd: 'qwertyuiop' }
 
 // This function handles the Incoming request strictly as an object
 function getBody(req, res) {
