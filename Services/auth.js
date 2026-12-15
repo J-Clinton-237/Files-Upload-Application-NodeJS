@@ -20,7 +20,7 @@ function getBody(req, res) {
         })
         req.on('end', () => {
             if (data == '[object Object]') {
-                res.end('Convert that to a string first');
+                res.end('Convert that req from the frontend to a string first');
                 return undefined;
             } else {
                 try {

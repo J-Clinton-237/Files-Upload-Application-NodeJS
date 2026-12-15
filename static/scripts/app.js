@@ -26,7 +26,7 @@ function loginAuth() {
         console.log();
         //window.location.href = `/login`;
        try {
-            let status = await fetch(`http://${window.location.hostname}:3000/login`,{
+            let status = await fetch(`https://${window.location.hostname}:3000/login`,{
             headers: {'Content-Type':'application/json'},
             method: 'POST',
             body: JSON.stringify({email:formData.get('email'),pwd:formData.get('password')})

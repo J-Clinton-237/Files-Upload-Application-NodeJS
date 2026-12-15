@@ -1,0 +1,3 @@
+CREATE TABLE IFNOTEXISTS users (
+    id NUMBER 
+);
