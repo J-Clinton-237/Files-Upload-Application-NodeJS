@@ -6,6 +6,8 @@ import { files } from '../Controllers/fileEndpoints.js';
 import { writeLog } from '../utils/utils.js';
 import { Mime } from 'mime';
 import { login } from '../Controllers/authController.js';
+import { requestParser } from '../MiddleWare/Inpect.js';
+import { requestSessionValidation } from '../MiddleWare/sessionMiddleware.js';
 
 let mime = new Mime;
 let MIMES = {
@@ -16,8 +18,10 @@ let folder = './Uploads';
 
 export async function routeRequest(req, res) {
     let extension = extname(req.url);
+    //requestParser(req, res);
+    //requestSessionValidation(req,res);
     if (!extension) {
-         // What happens if extension is undefined (Requesting For A Service)
+         // What happens if extension is undefined (e.g Requesting For A Service)
 
         if (req.url === '/' && req.method === 'GET') {  
             // Landing Page Route

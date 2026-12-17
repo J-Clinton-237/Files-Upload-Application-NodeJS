@@ -20,7 +20,7 @@ document.querySelectorAll('[data-notice]').forEach((element) => {
 
 function loginAuth() {
     let loginForm = document.getElementById('login');
-    loginForm.addEventListener('submit',async (e) => {
+    loginForm?.addEventListener('submit',async (e) => {
         e.preventDefault();
         let formData = new FormData(loginForm);
         console.log();
@@ -129,6 +129,7 @@ if (dashboard) {
         filterAndSortFiles();
         showNotice(`${files.length} ${files.length === 1 ? 'file' : 'files'} added to this preview.`);
     };
+
 
     filePicker?.addEventListener('change', () => {
         if (filePicker.files?.length) addFilesLocally(filePicker.files);

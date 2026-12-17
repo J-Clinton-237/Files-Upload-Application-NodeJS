@@ -198,7 +198,7 @@ button { color: inherit; }
 .dash-title-row h1 { margin: 0 0 7px; font: 700 29px Manrope, sans-serif; letter-spacing: -1.2px; }
 .dash-title-row p { margin: 0; color: var(--muted); font-size: 12px; }
 .dash-title-row .button { min-height: 42px; }
-.upload-drop { display: flex; min-height: 126px; align-items: center; justify-content: center; gap: 15px; border: 1px dashed #c5d3b6; border-radius: 14px; padding: 22px; background: #f0f6e8; cursor: pointer; transition: background .2s, border-color .2s; }
+.upload-drop { display: none; min-height: 126px; align-items: center; justify-content: center; gap: 15px; border: 1px dashed #c5d3b6; border-radius: 14px; padding: 22px; background: #f0f6e8; cursor: pointer; transition: background .2s, border-color .2s; }
 .upload-drop:hover, .upload-drop.dragover { border-color: #8eae55; background: #eaf3dd; }
 .upload-symbol { display: grid; width: 43px; height: 43px; flex: 0 0 auto; place-items: center; border-radius: 13px; background: white; color: #719540; }
 .upload-symbol svg { width: 21px; }
