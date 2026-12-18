@@ -1,0 +1,1 @@
+sqlite3 ./Storage/Data/database/myDatabase.db < ./Storage/Data/schema/schema.sql;
